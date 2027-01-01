@@ -15,6 +15,23 @@
     box-sizing: border-box;
     transform: translateX(calc(-100% + var(--reader-sideList-closed-peek)));
     transition: 0.2s transform;
+    container-type: inline-size;
+    @container (width < 364px) {
+        .tools .row1 {
+            flex-wrap: wrap;
+            height: auto;
+            row-gap: 6px;
+            > .search-with-pin,
+            > input {
+                flex: 1 1 100%;
+            }
+            > button {
+                flex: 1 1 0;
+                min-width: max-content;
+                height: 44px;
+            }
+        }
+    }
     .indicator {
         position: absolute;
         cursor: pointer;
