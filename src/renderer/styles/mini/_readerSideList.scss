@@ -15,6 +15,23 @@
     box-sizing: border-box;
     transform: translateX(calc(-100% + var(--reader-sideList-closed-peek)));
     transition: 0.2s transform;
+    container-type: inline-size;
+    @container (width < 364px) {
+        .tools .row1 {
+            flex-wrap: wrap;
+            height: auto;
+            row-gap: 6px;
+            > .search-with-pin,
+            > input {
+                flex: 1 1 100%;
+            }
+            > button {
+                flex: 1 1 0;
+                min-width: max-content;
+                height: 44px;
+            }
+        }
+    }
     .indicator {
         position: absolute;
         cursor: pointer;
@@ -143,8 +160,10 @@
         .color-buttons {
             display: flex;
             flex-direction: row;
+            flex-wrap: wrap;
             gap: 6px;
             button {
+                width: auto;
                 height: 2.2em;
                 background-color: var(--highlight-color);
             }
@@ -199,14 +218,17 @@
         .row2 {
             display: flex;
             flex-direction: row;
+            flex-wrap: wrap;
             width: 100%;
-            height: 44px;
             gap: 6px;
             justify-content: stretch;
             // font-size: 0.8em;
             button,
             .btn {
-                width: 100%;
+                flex: 1 1 0;
+                min-width: max-content;
+                height: auto;
+                min-height: 44px;
                 &::before {
                     left: 50%;
                     top: 0;
@@ -230,11 +252,14 @@
         .btnOptions {
             display: flex;
             flex-direction: row;
-            gap: 0;
+            flex-wrap: wrap;
+            gap: 6px 0;
             align-items: center;
             width: 100%;
             > button {
-                width: 100%;
+                flex: 1 1 0;
+                min-width: max-content;
+                height: auto;
                 border-radius: 0;
                 &:first-child {
                     border-top-left-radius: 4px;
